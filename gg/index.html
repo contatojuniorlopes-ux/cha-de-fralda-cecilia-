@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chá de fralda da Cecília</title>
+<meta name="claude:search" content="Convite digital de chá de fralda em tons de lilás, com um varal ilustrado de roupinhas de bebê. Mostra que o convidado foi sorteado para levar fralda tamanho GG, confirma presença pelo WhatsApp, abre a localização no mapa e adiciona a data à agenda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#d6c6f0,#1c1630);--card:light-dark(#fcfaff,#2a223f);--ink:light-dark(#3d2b63,#ece6f8);
+--soft:light-dark(#6c5a8f,#bcaedb);--rose:light-dark(#9b7fd4,#9b7fd4);--gold:#e0a43c;--line:light-dark(#e3daf3,#463c66);--btn:light-dark(#3d2b63,#d6c6f0);--btnink:light-dark(#fff,#1c1630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Quicksand,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(circle at 12% 18%,light-dark(#e4d8f6,#251d3a) 0 60px,transparent 61px),radial-gradient(circle at 88% 80%,light-dark(#e4d8f6,#251d3a) 0 90px,transparent 91px)}
+main{max-width:460px;margin:0 auto;padding:clamp(16px,4vw,40px) 16px 40px}
+.card{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 18px 50px -20px light-dark(#5b4690aa,#000a);position:relative}
+.art{display:block;width:100%;height:auto;background:linear-gradient(light-dark(#efe8fc,#3a2f55),var(--card))}
+.txt{padding:4px 28px 28px;text-align:center}
+.pre{margin:0;font-size:17px;font-weight:600;color:var(--soft)}
+h1{margin:0;font:400 clamp(64px,19vw,88px)/1 Parisienne,cursive;color:var(--ink)}
+.note{margin:6px auto 0;max-width:30ch;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 6px;border-block:1.5px dashed var(--line)}
+.facts div{padding:14px 4px}.facts div+div{border-left:1.5px dashed var(--line)}
+.facts b{display:block;font-size:26px;line-height:1.1}.facts span{font-size:13px;color:var(--soft);font-weight:600}
+.where{margin:12px 0 0;font-weight:600}.where small{display:block;color:var(--soft);font-weight:500;font-size:14px}
+.acts{display:grid;gap:10px;margin-top:22px}
+button,.lnk{font:700 16px Quicksand,sans-serif;min-height:50px;border-radius:999px;border:2px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;padding:0 18px}
+button.main{background:var(--btn);color:var(--btnink)}
+button:focus-visible,.lnk:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button svg,.lnk svg{width:20px;height:20px;flex:none}
+.cal{margin-top:16px;font-size:14px;color:var(--soft);font-weight:600}.cal a{color:inherit}
+.proto{text-align:center;font-size:13px;color:var(--soft);margin:18px 0 0}
+dialog{border:0;border-radius:24px;padding:0;width:min(440px,calc(100% - 32px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#1e1533a6}
+.dlg{padding:24px}
+.dlg h2{margin:0 0 4px;font-size:24px;line-height:1.15}
+.dlg p{margin:6px 0 0;color:var(--soft)}
+.x{position:absolute;top:10px;right:10px;min-height:44px;width:44px;padding:0;border:0;font-size:26px}
+label{display:block;font-weight:700;margin-top:16px;font-size:15px}
+input{font:500 16px Quicksand,sans-serif;width:100%;margin-top:6px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px;margin-top:6px}.seg button{flex:1;min-height:46px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.dlg .acts{margin-top:20px}
+.addr{margin-top:14px;padding:16px;border-radius:16px;background:light-dark(#f1ebfc,#3a2f55);font-weight:600}
+.sizes{display:grid;gap:8px;margin-top:16px}
+.size{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:16px;border:2px solid var(--line);min-height:68px;justify-content:stretch;text-align:left;font-weight:600}
+.size b{font-size:22px;text-align:center;background:light-dark(#ebe3fa,#3a2f55);border-radius:12px;padding:6px 0}
+.size i{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.size i u{display:block;height:100%;background:var(--rose);border-radius:9px;transition:width .4s}
+.size em{display:block;font-style:normal;font-size:14px;color:var(--soft)}.size strong{font-size:20px}
+.size[aria-pressed=true]{border-color:var(--rose);background:light-dark(#f5f0fe,#352b50)}
+.sorteio{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;margin:18px 0 0;padding:14px 16px;border-radius:20px;background:light-dark(#ebe3fa,#3a2f55);text-align:left}
+.sorteio b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:24px;line-height:1}
+.sorteio p{margin:0;font-weight:600;line-height:1.35}.sorteio strong{display:block;font-size:19px}.sorteio small{color:var(--soft);font-size:14px}
+.tot{margin-top:12px;font-size:14px;color:var(--soft)}
+.extra{margin-top:14px;font-size:15px}
+@media (prefers-reduced-motion:no-preference){.sway{animation:sw 5s ease-in-out infinite alternate;transform-origin:50% 0;transform-box:fill-box}.sway.b{animation-delay:-1.6s}.sway.c{animation-delay:-3.1s}@keyframes sw{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}}
+</style>
+</head>
+<body>
+<main>
+<article class="card">
+<svg class="art" viewBox="0 0 400 230" role="img" aria-label="Varal com roupinhas de bebê, fralda e meias">
+  <g style="fill:light-dark(#fff,#3d3360)" opacity=".9"><ellipse cx="70" cy="40" rx="34" ry="14"/><ellipse cx="92" cy="32" rx="22" ry="14"/><ellipse cx="322" cy="30" rx="30" ry="12"/><ellipse cx="342" cy="24" rx="18" ry="11"/></g>
+  <path d="M-5 70 Q200 125 405 70" fill="none" stroke="#c98a6a" stroke-width="2.5"/>
+  <!-- body (macacão) -->
+  <g class="sway">
+    <path d="M58 86 l18 -6 q10 10 22 0 l18 6 l10 26 l-14 6 l-6 -10 v50 q0 8 -8 8 h-10 l-2 -10 h-6 l-2 10 h-10 q-8 0 -8 -8 v-50 l-6 10 l-14 -6z" fill="#b9a2e3"/>
+    <path d="M76 80 q10 10 22 0" fill="none" stroke="#8f72c6" stroke-width="3"/>
+    <path d="M76 120 v40 q0 8 -8 8 h-10 q-8 0 -8 -8 v-50z" fill="#9f85d1" opacity=".55"/>
+    <circle cx="87" cy="128" r="9" fill="#fff" opacity=".85"/><path d="M83 128 l3 3 l5 -6" stroke="#9f85d1" stroke-width="2" fill="none"/>
+    <rect x="70" y="76" width="6" height="12" rx="2" fill="#e0a43c"/><rect x="98" y="76" width="6" height="12" rx="2" fill="#e0a43c"/>
+  </g>
+  <!-- fralda -->
+  <g class="sway b">
+    <path d="M160 98 h64 q-4 34 -32 44 q-28 -10 -32 -44z" fill="#fff"/>
+    <path d="M160 98 h64 q-1 10 -6 20 h-52 q-5 -10 -6 -20z" fill="#e9e0fa"/>
+    <path d="M192 142 q-28 -10 -32 -44 l6 0 q5 30 26 38z" fill="#ddd2f3"/>
+    <rect x="156" y="96" width="14" height="9" rx="3" fill="#9dc9e6"/><rect x="214" y="96" width="14" height="9" rx="3" fill="#9dc9e6"/>
+    <circle cx="186" cy="112" r="2.5" fill="#b9a2e3"/><circle cx="198" cy="112" r="2.5" fill="#b9a2e3"/><circle cx="192" cy="122" r="2.5" fill="#b9a2e3"/>
+    <rect x="170" y="90" width="6" height="12" rx="2" fill="#e0a43c"/><rect x="208" y="90" width="6" height="12" rx="2" fill="#e0a43c"/>
+  </g>
+  <!-- meias -->
+  <g class="sway c">
+    <path d="M254 102 h16 v30 q0 6 6 8 l8 3 q6 3 3 10 q-3 5 -10 4 l-18 -5 q-6 -2 -6 -9z" fill="#9dc9e6"/>
+    <rect x="254" y="102" width="16" height="7" fill="#7fb3d6"/>
+    <path d="M282 96 h16 v30 q0 6 6 8 l8 3 q6 3 3 10 q-3 5 -10 4 l-18 -5 q-6 -2 -6 -9z" fill="#f9d07a"/>
+    <rect x="282" y="96" width="16" height="7" fill="#e9b75a"/>
+    <rect x="259" y="96" width="6" height="12" rx="2" fill="#e0a43c"/><rect x="287" y="90" width="6" height="12" rx="2" fill="#e0a43c"/>
+  </g>
+  <!-- vestidinho -->
+  <g class="sway">
+    <path d="M334 80 h22 q2 10 6 16 l18 50 q-28 10 -70 0 l18 -50 q4 -6 6 -16z" fill="#cbb8f0"/>
+    <path d="M326 108 h38" stroke="#fff" stroke-width="5"/>
+    <path d="M345 108 l-8 -6 v12z M345 108 l8 -6 v12z" fill="#9f85d1"/>
+    <path d="M310 146 q35 10 70 0 l-2 -6 q-33 9 -66 0z" fill="#9f85d1" opacity=".6"/>
+    <rect x="336" y="74" width="6" height="12" rx="2" fill="#e0a43c"/><rect x="350" y="74" width="6" height="12" rx="2" fill="#e0a43c"/>
+  </g>
+  <g fill="#e0a43c"><path d="M30 196 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M372 186 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M140 205 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" opacity=".7"/></g>
+</svg>
+
+<div class="txt">
+  <p class="pre">Venha celebrar com a gente o chá de fralda da</p>
+  <h1>Cecília</h1>
+  <p class="note">Ela está chegando e a gente quer você pertinho nesse momento tão especial.</p>
+  <div class="facts">
+    <div><b>10</b><span>janeiro</span></div>
+    <div><b>Dom</b><span>domingo</span></div>
+    <div><b>12h</b><span>meio-dia</span></div>
+  </div>
+  <div class="sorteio"><b>GG</b><p>Você foi sorteado(a) para levar<strong>fralda tamanho GG</strong><small>12 a 15 kg · + um mimo</small></p></div>
+  <p class="where" id="local">Local a definir<small id="cidade">Endereço enviado em breve</small></p>
+  <div class="acts">
+    <button class="main" id="bRsvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Confirmar presença</button>
+    <button id="bMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Ver localização</button>
+    <button id="bGift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg>Meu presente</button>
+  </div>
+  <p class="cal"><a id="gcal" href="#" target="_blank" rel="noopener">Adicionar à agenda</a> · <span id="falta"></span></p>
+</div>
+</article>
+</main>
+
+<dialog id="dRsvp"><div class="dlg">
+  <button class="x" data-close aria-label="Fechar">×</button>
+  <h2>Confirmar presença</h2>
+  <p>Responda até 3 de janeiro, por favor.</p>
+  <form id="fRsvp">
+    <label for="nome">Seu nome</label>
+    <input id="nome" autocomplete="name" placeholder="Ex.: Ana Souza" required>
+    <label>Você vem?</label>
+    <div class="seg" id="vem"><button type="button" aria-pressed="true" data-v="sim">Vou, sim!</button><button type="button" aria-pressed="false" data-v="nao">Não vou poder</button></div>
+    <div class="row" id="qtd">
+      <div><label for="adultos">Adultos</label><input id="adultos" type="number" min="1" max="10" value="1" inputmode="numeric"></div>
+      <div><label for="criancas">Crianças</label><input id="criancas" type="number" min="0" max="10" value="0" inputmode="numeric"></div>
+    </div>
+    <div id="mimoW"><label>Vai levar um mimo também? (opcional)</label>
+    <div class="seg" id="mimo"><button type="button" data-v="1" aria-pressed="false">Sim, vou levar</button><button type="button" data-v="0" aria-pressed="true">Só a fralda</button></div></div>
+    <div class="acts"><button class="main" type="submit">Enviar pelo WhatsApp</button></div>
+  </form>
+</div></dialog>
+
+<dialog id="dMap"><div class="dlg">
+  <button class="x" data-close aria-label="Fechar">×</button>
+  <h2>Como chegar</h2>
+  <p>Domingo, 10 de janeiro, ao meio-dia.</p>
+  <div class="addr" id="addr"></div>
+  <div class="acts">
+    <a class="lnk" id="gmaps" target="_blank" rel="noopener">Abrir no Google Maps</a>
+    <a class="lnk" id="waze" target="_blank" rel="noopener">Abrir no Waze</a>
+  </div>
+</div></dialog>
+
+<dialog id="dGift"><div class="dlg">
+  <button class="x" data-close aria-label="Fechar">×</button>
+  <h2>Seu presente</h2>
+  <p>Você foi sorteado(a) para levar um pacote de fralda no tamanho abaixo. Um mimo para a Cecília é opcional.</p>
+  <div class="sorteio"><b>GG</b><p>Fralda tamanho GG<small>12 a 15 kg</small></p></div>
+  <p class="tot">Obrigada por ajudar a montar o estoque da Cecília! 💕</p>
+</div></dialog>
+
+<script>
+{
+// Ajuste aqui quando tiver os dados reais
+const C={
+  zap:'5561996691812',                                   // número com DDD, ex.: '5511999999999'. Vazio = o convidado escolhe o contato
+  local:'Brasília Motonáutica Clube',
+  endereco:'Brasília – DF',
+  busca:'Brasília Motonáutica Clube, Brasília - DF',                                 // texto para o mapa, ex.: 'Rua das Flores, 123, São Paulo'
+  data:new Date(2027,0,10,12,0)
+};
+const S=[{t:'P',d:'até 6 kg'},{t:'M',d:'12 a 15 kg'},{t:'G',d:'9 a 13 kg'}];
+const $=id=>document.getElementById(id);
+
+$('local').firstChild.textContent=C.local;
+$('cidade').textContent=C.endereco;
+$('addr').textContent=C.busca||(C.local+' · '+C.endereco);
+const q=encodeURIComponent(C.busca||C.local);
+$('gmaps').href='https://www.google.com/maps/search/?api=1&query='+q;
+$('waze').href='https://waze.com/ul?q='+q+'&navigate=yes';
+$('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Chá de fralda da Cecília')+'&dates=20270110T120000/20270110T160000&ctz=America/Sao_Paulo&location='+q;
+
+const hoje=new Date();hoje.setHours(0,0,0,0);
+const dias=Math.round((new Date(2027,0,10)-hoje)/864e5);
+$('falta').textContent=dias>1?'faltam '+dias+' dias':dias===1?'é amanhã!':dias===0?'é hoje!':'obrigado por celebrar com a gente';
+
+const open=id=>()=>$(id).showModal();
+$('bRsvp').onclick=open('dRsvp');$('bMap').onclick=open('dMap');$('bGift').onclick=open('dGift');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+
+let vem='sim',mimo=false;
+$('mimo').querySelectorAll('button').forEach(b=>b.onclick=()=>{mimo=b.dataset.v==='1';$('mimo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('vem').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  vem=b.dataset.v;
+  $('vem').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('qtd').style.display=$('mimoW').style.display=vem==='sim'?'':'none';
+});
+$('fRsvp').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('nome').value.trim();
+  const a=+$('adultos').value||1,c=+$('criancas').value||0;
+  const msg=vem==='sim'
+    ?`Oi! Aqui é ${n}. Confirmo presença no chá de fralda da Cecília 💕 Vamos em ${a} adulto${a>1?'s':''}${c?` e ${c} criança${c>1?'s':''}`:''}. Vou levar fralda tamanho GG${mimo?' + um mimo':''}.`
+    :`Oi! Aqui é ${n}. Infelizmente não vou poder ir ao chá de fralda da Cecília, mas estou torcendo muito por vocês 💕`;
+  const url='https://wa.me/'+C.zap+'?text='+encodeURIComponent(msg);
+  const a2=document.createElement('a');a2.href=url;a2.target='_blank';a2.rel='noopener';document.body.appendChild(a2);a2.click();a2.remove();
+});
+
+}
+</script>
+</body>
+</html>
